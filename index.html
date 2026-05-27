@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lucas Miranda | Educador Físico • Luluquente 🔥</title>
+  <meta name="description" content="Site profissional do educador físico Lucas Miranda. Consultoria fitness, emagrecimento, hipertrofia, saúde e qualidade de vida." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --primary: #00c853;
+      --primary-dark: #009624;
+      --secondary: #121212;
+      --light: #f5f5f5;
+      --white: #ffffff;
+      --gray: #777;
+      --dark-gray: #1f1f1f;
+      --card: #1a1a1a;
+      --shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--secondary);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      z-index: 999;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+    }
+
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 25px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--white);
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      background:
+        linear-gradient(to right, rgba(0,0,0,0.92), rgba(0,0,0,0.65)),
+        url('674439931_17876743662579835_2547334747465069375_n.jpg') center top/cover no-repeat;
+    }
+
+    .hero-content {
+      max-width: 700px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: rgba(0,200,83,0.15);
+      color: var(--primary);
+      border: 1px solid rgba(0,200,83,0.3);
+      padding: 10px 18px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      line-height: 1.1;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #d0d0d0;
+      margin-bottom: 35px;
+      line-height: 1.8;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 15px 28px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      background: var(--primary-dark);
+    }
+
+    .btn-outline {
+      border: 2px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    section {
+      padding: 100px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-title h2 {
+      font-size: 2.8rem;
+      margin-bottom: 15px;
+    }
+
+    .section-title p {
+      color: #bdbdbd;
+      max-width: 700px;
+      margin: auto;
+      line-height: 1.7;
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 50px;
+      align-items: center;
+    }
+
+    .about-image {
+      width: 100%;
+      height: 500px;
+      border-radius: 25px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 3px solid rgba(255,255,255,0.08);
+    }
+
+    .about-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-text h3 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    .about-text p {
+      color: #cfcfcf;
+      line-height: 1.9;
+      margin-bottom: 18px;
+    }
+
+    .stats {
+      margin-top: 35px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .stat-box {
+      background: var(--card);
+      padding: 25px;
+      border-radius: 18px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .stat-box h4 {
+      font-size: 2rem;
+      color: var(--primary);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+    }
+
+    .service-card {
+      background: var(--card);
+      padding: 35px;
+      border-radius: 24px;
+      transition: 0.3s;
+      border: 1px solid rgba(255,255,255,0.06);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 5px;
+      background: var(--primary);
+      top: 0;
+      left: 0;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow);
+    }
+
+    .service-card h3 {
+      margin-bottom: 18px;
+      font-size: 1.5rem;
+    }
+
+    .service-card p {
+      color: #c8c8c8;
+      line-height: 1.8;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .gallery-item {
+      height: 280px;
+      overflow: hidden;
+      border-radius: 20px;
+      position: relative;
+      border: 2px dashed rgba(255,255,255,0.15);
+      background: #1d1d1d;
+    }
+
+    .gallery-item img,
+    .gallery-item video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .gallery-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #888;
+      padding: 20px;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+    }
+
+    .testimonial {
+      background: var(--card);
+      padding: 35px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.05);
+      position: relative;
+    }
+
+    .testimonial::before {
+      content: '“';
+      position: absolute;
+      top: 20px;
+      left: 25px;
+      font-size: 4rem;
+      color: rgba(0,200,83,0.2);
+      font-weight: 700;
+    }
+
+    .testimonial p {
+      color: #d3d3d3;
+      line-height: 1.9;
+      margin-bottom: 25px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .testimonial strong {
+      color: var(--primary);
+    }
+
+    .cta {
+      background:
+        linear-gradient(135deg, rgba(0,200,83,0.92), rgba(0,150,36,0.92)),
+        url('img/cta.jpg') center/cover no-repeat;
+      border-radius: 30px;
+      padding: 70px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .cta h2 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+
+    .cta p {
+      max-width: 800px;
+      margin: auto auto 35px;
+      line-height: 1.8;
+      font-size: 1.05rem;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 40px;
+    }
+
+    .contact-card,
+    .contact-form {
+      background: var(--card);
+      border-radius: 25px;
+      padding: 40px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .contact-card h3,
+    .contact-form h3 {
+      margin-bottom: 25px;
+      font-size: 1.7rem;
+    }
+
+    .contact-item {
+      margin-bottom: 25px;
+    }
+
+    .contact-item span {
+      display: block;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .contact-item p {
+      color: #d3d3d3;
+      line-height: 1.7;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: #111;
+      color: white;
+      font-family: inherit;
+      resize: none;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      text-align: center;
+      color: #a9a9a9;
+      background: #0d0d0d;
+    }
+
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 25px;
+      flex-wrap: wrap;
+    }
+
+    .socials a {
+      text-decoration: none;
+      color: white;
+      background: #1c1c1c;
+      padding: 12px 18px;
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+
+    .socials a:hover {
+      background: var(--primary);
+    }
+
+    .floating-whatsapp {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: #25D366;
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      text-decoration: none;
+      color: white;
+      box-shadow: var(--shadow);
+      z-index: 999;
+      transition: 0.3s;
+    }
+
+    .floating-whatsapp:hover {
+      transform: scale(1.08);
+    }
+
+    @media(max-width: 900px) {
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+
+      .cta {
+        padding: 40px 25px;
+      }
+
+      .cta h2 {
+        font-size: 2.2rem;
+      }
+
+      nav ul {
+        gap: 15px;
+      }
+    }
+
+    @media(max-width: 700px) {
+      .navbar {
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hero {
+        padding-top: 150px;
+      }
+
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+
+      .section-title h2 {
+        font-size: 2rem;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container navbar">
+      <div class="logo">Lucas Miranda</div>
+
+      <nav>
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#galeria">Galeria</a></li>
+          <li><a href="#depoimentos">Depoimentos</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="inicio">
+    <div class="container">
+      <div class="hero-content" style="background: rgba(0,0,0,0.45); padding: 40px; border-radius: 25px; backdrop-filter: blur(4px);">
+        <div class="tag">Luluquente 🔥 • Treinamento Personalizado • Saúde • Performance</div>
+
+        <h1>
+          Transforme seu corpo e sua rotina com o educador físico
+          <span>Lucas Miranda</span>
+        </h1>
+
+        <p>
+          Consultoria fitness completa focada em emagrecimento, hipertrofia, condicionamento físico,
+          saúde, performance esportiva e qualidade de vida. Atendimento humanizado com estratégias
+          personalizadas para cada aluno.
+        </p>
+
+        <div class="buttons">
+          <a href="#contato" class="btn btn-primary">Agendar Avaliação</a>
+          <a href="#servicos" class="btn btn-outline">Conhecer Serviços</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre">
+    <div class="container">
+
+      <div class="section-title">
+        <h2>Sobre o Profissional</h2>
+        <p>
+          Experiência, dedicação e acompanhamento próximo para levar você ao próximo nível.
+        </p>
+      </div>
+
+      <div class="about">
+
+        <div class="about-image">
+          <!-- SUBSTITUA ESTA IMAGEM -->
+          <img src="/mnt/data/cada1200-ec72-4ddf-937c-d5687c0d413b.png" alt="Lucas Miranda Personal Trainer">
+        </div>
+
+        <div class="about-text">
+          <h3>Excelência em treinamento físico e saúde</h3>
+
+          <p>
+            Lucas Miranda atua como educador físico oferecendo programas completos
+            e personalizados para diferentes objetivos, respeitando o nível, limitações e metas de cada aluno.
+          </p>
+
+          <p>
+            Com foco em resultados reais e sustentáveis, o acompanhamento inclui orientação técnica,
+            motivação, evolução contínua e metodologias modernas de treinamento.
+          </p>
+
+          <p>
+            O objetivo é proporcionar mais saúde, autoestima, energia e qualidade de vida através da atividade física.
+          </p>
+
+          <div class="stats">
+            <div class="stat-box">
+              <h4>+300</h4>
+              <p>Alunos atendidos</p>
+            </div>
+
+            <div class="stat-box">
+              <h4>+5</h4>
+              <p>Anos de experiência</p>
+            </div>
+
+            <div class="stat-box">
+              <h4>100%</h4>
+              <p>Atendimento personalizado</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="servicos">
+    <div class="container">
+
+      <div class="section-title">
+        <h2>Serviços Oferecidos</h2>
+        <p>
+          Treinamentos completos desenvolvidos para diferentes objetivos físicos e níveis de condicionamento.
+        </p>
+      </div>
+
+      <div class="services-grid">
+
+        <div class="service-card">
+          <h3>💪 Hipertrofia</h3>
+          <p>
+            Programas focados em ganho de massa muscular, fortalecimento e definição corporal com planejamento individual.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <h3>🔥 Emagrecimento</h3>
+          <p>
+            Estratégias eficientes para perda de gordura corporal, aumento do metabolismo e melhora da saúde.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <h3>🏃 Condicionamento Físico</h3>
+          <p>
+            Treinos voltados para resistência, disposição, preparo físico e melhora do desempenho nas atividades diárias.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <h3>🧠 Qualidade de Vida</h3>
+          <p>
+            Exercícios direcionados para bem-estar, saúde mental, mobilidade e melhoria da rotina.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <h3>📱 Consultoria Online</h3>
+          <p>
+            Acompanhamento remoto completo com fichas personalizadas, suporte e monitoramento contínuo.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <h3>🏋️ Personal Trainer</h3>
+          <p>
+            Atendimento presencial individualizado com foco total na execução correta e evolução constante.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="galeria">
+    <div class="container">
+
+      <div class="section-title">
+        <h2>Galeria e Resultados</h2>
+        <p>
+          Espaço preparado para adicionar fotos, vídeos, resultados de alunos e conteúdos motivacionais.
+        </p>
+      </div>
+
+      <div class="gallery">
+
+        <div class="gallery-item">
+          <img src="/mnt/data/0af6659c-b0c2-4bfa-a515-2cf114c5c634.png" alt="Lucas Miranda treino">
+        </div>
+
+        <div class="gallery-item">
+          <img src="/mnt/data/f52e068a-9995-484a-83ad-9c74ba7a82c1.png" alt="Lucas Miranda físico">
+        </div>
+
+        <div class="gallery-item">
+          <img src="/mnt/data/cada1200-ec72-4ddf-937c-d5687c0d413b.png" alt="Lucas Miranda academia">
+        </div>
+
+        <div class="gallery-item">
+          <img src="/mnt/data/674439931_17876743662579835_2547334747465069375_n.jpg" alt="Lucas Miranda resultado físico">
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="depoimentos">
+    <div class="container">
+
+      <div class="section-title">
+        <h2>Depoimentos</h2>
+        <p>
+          Resultados reais de alunos acompanhados com dedicação e metodologia personalizada.
+        </p>
+      </div>
+
+      <div class="testimonials">
+
+        <div class="testimonial">
+          <p>
+            Comecei sem motivação e com muitas dificuldades. O Lucas conseguiu transformar minha rotina e hoje me sinto muito mais saudável e confiante.
+          </p>
+          <strong>— Mariana Souza</strong>
+        </div>
+
+        <div class="testimonial">
+          <p>
+            Atendimento excelente, acompanhamento próximo e treinos muito eficientes. Obtive resultados muito acima do esperado.
+          </p>
+          <strong>— Rafael Oliveira</strong>
+        </div>
+
+        <div class="testimonial">
+          <p>
+            Profissional extremamente dedicado. Cada treino foi adaptado para minha realidade e evolução.
+          </p>
+          <strong>— Fernanda Lima</strong>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+
+      <div class="cta">
+        <h2>Chegou a hora de mudar sua vida</h2>
+
+        <p>
+          Dê o primeiro passo rumo à sua melhor versão. Entre em contato agora mesmo,
+          agende sua avaliação e comece um acompanhamento totalmente personalizado.
+        </p>
+
+        <a href="#contato" class="btn btn-primary">Quero Começar Agora</a>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="contato">
+    <div class="container">
+
+      <div class="section-title">
+        <h2>Entre em Contato</h2>
+        <p>
+          Tire dúvidas, solicite orçamento ou agende seu acompanhamento.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+
+        <div class="contact-card">
+          <h3>Informações</h3>
+
+          <div class="contact-item">
+            <span>📞 WhatsApp</span>
+            <p>(31) 99999-9999</p>
+          </div>
+
+          <div class="contact-item">
+            <span>📧 E-mail</span>
+            <p>contato@lucasalvespersonal.com</p>
+          </div>
+
+          <div class="contact-item">
+            <span>📍 Atendimento</span>
+            <p>Betim - Minas Gerais</p>
+          </div>
+
+          <div class="contact-item">
+            <span>⏰ Horários</span>
+            <p>Segunda a Sábado • 06h às 22h</p>
+          </div>
+
+          <div class="socials">
+            <a href="#">Instagram</a>
+            <a href="#">Facebook</a>
+            <a href="#">TikTok</a>
+          </div>
+        </div>
+
+        <div class="contact-form">
+          <h3>Solicitar Atendimento</h3>
+
+          <form>
+            <input type="text" placeholder="Seu nome" required>
+            <input type="email" placeholder="Seu e-mail" required>
+            <input type="tel" placeholder="Seu telefone">
+
+            <textarea rows="6" placeholder="Descreva seu objetivo"></textarea>
+
+            <button type="submit" class="btn btn-primary">
+              Enviar Mensagem
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>
+        © 2026 Lucas Miranda • Todos os direitos reservados.
+      </p>
+    </div>
+  </footer>
+
+  <a class="floating-whatsapp" href="https://wa.me/5531999999999" target="_blank">
+    💬
+  </a>
+
+  <script>
+
+    // Animação simples ao rolar a página
+    const cards = document.querySelectorAll('.service-card, .testimonial, .gallery-item, .stat-box');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0px)';
+        }
+      });
+    }, {
+      threshold: 0.1
+    });
+
+    cards.forEach(card => {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(40px)';
+      card.style.transition = 'all 0.8s ease';
+      observer.observe(card);
+    });
+
+    // Simulação de envio de formulário
+    const form = document.querySelector('form');
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      alert('Mensagem enviada com sucesso!');
+      form.reset();
+    });
+
+  </script>
+
+</body>
+</html>
